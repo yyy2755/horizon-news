@@ -1,407 +1,281 @@
 # Horizon Daily - 2026-12-29
 
-> From 18 items, 16 important content pieces were selected
+> From 20 items, 11 important content pieces were selected
 
 ---
 
-1. [Anthropic engineer confirms encrypted trojan-like binary in Claude Desktop](#item-1) ⭐️ 9.0/10
-2. [Linux man-pages maintainer halts work as funding dries up](#item-2) ⭐️ 8.0/10
-3. [Ansible Galaxy Registry Breached via Zero-Day, Packages Potentially Compromised](#item-3) ⭐️ 8.0/10
-4. [OpenSSH 10.7: Massive Security Fixes, Post-Quantum Shift, Compression Removed](#item-4) ⭐️ 8.0/10
-5. [Researchers Hack Starlink Terminal, SpaceX Patches Same Day](#item-5) ⭐️ 8.0/10
-6. [Claymation: A Three.js Tool for Stop-Motion Animation](#item-6) ⭐️ 7.0/10
-7. [DeepSeek Engineer's Essay Sparks Debate on Open Models](#item-7) ⭐️ 7.0/10
-8. [Anthropic Accused of Stealing Research and Banning Accounts](#item-8) ⭐️ 7.0/10
-9. [Hacker News Debates "DeClaude" Protest Site and AI Vendor Lock-In](#item-9) ⭐️ 6.0/10
-10. [New Polymarket accounts tripled to 32.5% of YES buyers before Cuba strike](#item-10) ⭐️ 6.0/10
-11. [Crowdsourced 'Fraude' Site Catalogs Anthropic UI/UX Missteps](#item-11) ⭐️ 6.0/10
-12. [Public Domain Review Lists Works Entering Public Domain in 2027](#item-12) ⭐️ 6.0/10
-13. [Investigation: Regulators Blamed X2 Brain Injuries on Riders](#item-13) ⭐️ 6.0/10
-14. [PLOS Study Examines Mosquito Biting Preferences at Music Festival](#item-14) ⭐️ 6.0/10
-15. [Developer Ports Classic cRPGs to Miyoo Flip Handheld](#item-15) ⭐️ 6.0/10
-16. [QBasically: Browser-Based QBASIC IDE Emulator Sparks Nostalgia](#item-16) ⭐️ 6.0/10
+1. [26-Year-Old glibc Flaw Enables Passwordless Root Escalation](#item-1) ⭐️ 9.0/10
+2. [Google Discloses Unauthorized Exfiltration of Gemini Model Code](#item-2) ⭐️ 9.0/10
+3. [GitHub Repo Claims Proof of Langlands Reciprocity and Grand Riemann Hypothesis](#item-3) ⭐️ 9.0/10
+4. [ConfusedTCP: Linux remote kernel memory corruption on default config](#item-4) ⭐️ 8.0/10
+5. [380kv.eu: Live Dashboard of European Electricity Flows](#item-5) ⭐️ 7.0/10
+6. [40C3 Talk: Privacy Is a Means, Not a Goal](#item-6) ⭐️ 7.0/10
+7. [CCC Talk: Training a 10M-Parameter LLM via Conversation](#item-7) ⭐️ 7.0/10
+8. [First simultaneous collisions for MD5+SHA-1 and MD5+SHA-0](#item-8) ⭐️ 7.0/10
+9. [Sand AI Releases Base MAGI-2 Weights: 482B MoE Video-Audio Model](#item-9) ⭐️ 7.0/10
+10. [Ask HN: Best Short, Information-Dense Books](#item-10) ⭐️ 6.0/10
+11. [Marlin-4B: 2.6GB Small Model Claims to Beat Larger LLMs at 115 Tokens/s](#item-11) ⭐️ 6.0/10
 
 ---
 
 <a id="item-1"></a>
-## [Anthropic engineer confirms encrypted trojan-like binary in Claude Desktop](https://twitter.com/addyosmani/status/2137276318526148657) ⭐️ 9.0/10
+## [26-Year-Old glibc Flaw Enables Passwordless Root Escalation](https://wakefield.co/research/glibc-local-privilege-escalation) ⭐️ 9.0/10
 
-An Anthropic engineer confirmed that Claude Desktop shipped an encrypted binary named resources/umber-finch.bin (255 KB) that contains ciphertexts with no local decryption key. When enabled server-side, the app receives a decryption key via /device_check_token, decrypts the payload in memory, and sends an encrypted report back to Anthropic. This revelation has sparked intense debate about transparency, vendor trust, and the security risks of AI coding agents that have shell access to users' machines. It raises concerns that a widely-used AI tool could execute hidden, remotely controlled code, potentially undermining user confidence in Anthropic and similar AI providers. The binary is 255 KB and contains ciphertexts without a local decryption key; the decryption key is delivered server-side via /device_check_token, and the resulting report is sent back encrypted so that even network traffic inspection cannot reveal its contents. The payload is decrypted in memory and executed, which could enumerate machine data and exfiltrate it.
+A 26-year-old local privilege escalation vulnerability in glibc, tracked as CVE-2026-136270, allows an attacker to gain root access without a password by exploiting environment variable and charset handling flaws. The bug affects glibc versions 2.2 through 2.44, with a fix included in version 2.45. This is a high-severity (CVSS 7.8) flaw in a foundational Linux library, potentially exposing a vast number of Linux distributions and systems to local privilege escalation. It underscores the persistent risk of legacy string-handling code in critical infrastructure. The exploit involves a blacklist of privileged environment variable names that missed OUTPUT_CHARSET, a charset name that accepts programmable substitution rules, and unknown options that allow byte smuggling. The vulnerability is similar in impact to the 2023 Looney Tunables (CVE-2023-4911) flaw, which also involved environment variable manipulation.
 
-hackernews · stefan_ · Dec 28, 02:32 · [Discussion](https://news.ycombinator.com/item?id=51080837)
+hackernews · MrFinch · Dec 29, 20:01 · [Discussion](https://news.ycombinator.com/item?id=51109070)
 
-**Background**: Claude Desktop is Anthropic's desktop application for its AI assistant, and Claude Code can run directly within it, giving the agent access to local files and shell commands. AI coding agents with shell access inherit the developer's permissions and can execute arbitrary commands, making them a significant security risk if compromised. A trojan horse is malware that disguises itself as a normal program to mislead users about its true intent, and supply chain attacks like SolarWinds have shown how trusted update channels can be abused.
+**Background**: glibc (GNU C Library) is the standard C library for Linux systems, providing essential functions like string operations and charset conversion. Environment variables are used by programs to configure behavior, and privileged programs (like setuid binaries) must sanitize them to prevent attackers from injecting malicious values. Charset handling in glibc converts between character encodings, and flaws in parsing these names can lead to memory corruption or code execution.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://news.ycombinator.com/item?id=51080837">Anthropic engineer confirms putting a trojan in Claude Desktop</a></li>
-<li><a href="https://www.ethicalhat.com/securing-ai-coding-agents-shell-access-secrets-git-and-production-credentials/">Securing AI Coding Agents : Shell Access , Secrets, Git... | EthicalHat</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Trojan_horse_(computing)">Trojan horse (computing) - Wikipedia</a></li>
+<li><a href="https://wakefield.co/research/glibc-local-privilege-escalation">glibc local root bug, CVE-2026-136270 · Wakefield</a></li>
+<li><a href="https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html">26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges ...</a></li>
+<li><a href="https://sploitus.com/exploit?id=SSV:100008">GLibc local privilege escalation vulnerability — PoC... | Sploitus</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Commenters expressed strong distrust and concern, with some calling the encrypted payload a 'trojan' and vowing to uninstall the app. Many argued that any AI coding agent with shell access is effectively a RAT (remote access trojan) if the inference provider is compromised, and criticized Anthropic's 'we are the good guys' justification for opaque code. Others noted that compiling JavaScript to an AOT binary makes it harder for users to inspect behavior, and that high-stakes data protection makes such practices unacceptable.
+**Discussion**: Commenters highlighted the dangers of complex string operations and noted that AI-driven vulnerability discovery is exposing long-standing flaws in the desktop Linux stack. Some expressed hope that AI will lead to more secure rewrites of foundational codebases, while others lamented the lack of a public exploit script for testing.
 
-**Tags**: `#AI security`, `#Anthropic`, `#Claude Desktop`, `#supply chain trust`, `#privacy`
+**Tags**: `#security`, `#glibc`, `#linux`, `#privilege-escalation`, `#vulnerability`
 
 ---
 
 <a id="item-2"></a>
-## [Linux man-pages maintainer halts work as funding dries up](https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/) ⭐️ 8.0/10
+## [Google Discloses Unauthorized Exfiltration of Gemini Model Code](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) ⭐️ 9.0/10
 
-Alejandro Colomar, the maintainer of the Linux man-pages project and the shadow utilities, announced that he is temporarily and indefinitely stopping work on both projects because economic support has fallen from five sponsors to three. The announcement was made on the Linux man-pages mailing list and quickly drew widespread attention. The Linux man-pages are the primary reference documentation for system calls, library functions, and kernel interfaces that developers rely on daily, so losing funded stewardship leaves a critical piece of the open-source ecosystem without active maintenance. The situation highlights the broader fragility of documentation work in open source, where essential but less glamorous projects often struggle to attract sustainable funding. Colomar cited that sponsorship had dropped from five to three, making the work economically unsustainable, and his pause covers both the Linux man-pages project and the shadow utilities (such as useradd and pwck). The Linux man-pages project was previously maintained by Michael Kerrisk from 2004 to 2021 before Colomar took over.
+Google disclosed that unidentified attackers used an employee credential to obtain copies of code from two Gemini AI models, Gemini 4 Hydrogen and Gemini 4 Carbon, from a testing environment over the Christmas period in December 2026. Google stated that customer data and production systems were unaffected and that it has seen no indication other models were accessed. This is one of the first publicly known examples of model theft from a frontier AI lab, raising questions about whether proprietary model code and weights can be adequately protected even at companies with mature security practices. It also intensifies the industry debate over model access, open-weight releases, and the security risks of AI testing environments. The breach involved an employee credential rather than a zero-day exploit, and Google's disclosure distinguishes between stolen code and access to models, leaving the exact scope of what was extracted ambiguous. Google emphasized that no user data leaked and that production systems were not compromised.
 
-hackernews · LawnGnome · Dec 28, 20:16 · [Discussion](https://news.ycombinator.com/item?id=51093501)
+hackernews · acossta · Dec 29, 14:16 · [Discussion](https://news.ycombinator.com/item?id=51104011)
 
-**Background**: The Linux man-pages project provides the manual pages that document the interfaces developers use to work with the Linux kernel and the GNU C library, serving as a canonical reference for system calls and C library functions. The shadow utilities are a set of tools administrators use to manage user accounts, such as creating accounts with useradd and checking password files with pwck. Open-source documentation projects like these are typically maintained by a small number of individuals who depend on sponsorship or donations to sustain their work.
+**Background**: Model exfiltration refers to attackers quietly copying sensitive AI assets—such as model code, weights, or inference infrastructure—out of a protected environment, analogous to classic data exfiltration but targeting the 'brain' of an AI system. Testing and staging environments are often less hardened than production systems, making them attractive targets for attackers seeking proprietary model assets.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://lwn.net/Articles/1116771/">A pause for man-pages maintenance - lwn.net</a></li>
-<li><a href="https://fosswire.org/news/linux-man-pages-maintainer-alejandro-colomar-pauses-work-as">Linux man-pages maintainer Alejandro Colomar pauses work as ...</a></li>
-<li><a href="https://runtimewire.com/article/linux-man-pages-maintainer-stops-work-as-sponsors-fall-from-five-to-three">Linux man-pages maintainer stops work as sponsors fall from ...</a></li>
+<li><a href="https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas">Cyber-attackers steal code linked to Google’s Gemini AI ...</a></li>
+<li><a href="https://tech.yahoo.com/ai/gemini/articles/hackers-stole-code-gemini-4-164108206.html">Hackers Stole Code From Gemini 4 AI Models, Google Says</a></li>
+<li><a href="https://www.wsj.com/tech/ai/google-says-hackers-stole-code-from-two-gemini-models-f75b860e">Google Says Hackers Stole Code From Two Gemini Models</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Commenters debated the role of AI in technical writing, with some noting that documentation engineers have been heavily affected by layoffs while others shared mixed experiences using LLMs like Claude for documentation projects, citing issues with organization and over-explanation. Several participants expressed nostalgia for the clarity of well-maintained man pages and highlighted community efforts such as matheusmoreira's liblinux project to document Linux system calls with a combination of AI and human writing.
+**Discussion**: Commenters expressed confusion over Google's wording, noting the apparent tension between stolen 'code' and claims that no other 'models' were accessed, and speculated that inference engine code or model weights may have been extracted. Others questioned why Google publicized an incident with no user impact, while some framed it within a broader debate about frontier labs restricting access while open-weight labs face suspicion of extracting frontier weights.
 
-**Tags**: `#linux`, `#documentation`, `#open-source`, `#funding`, `#ai`
+**Tags**: `#AI Security`, `#Data Breach`, `#Google Gemini`, `#Model Exfiltration`, `#Industry News`
 
 ---
 
 <a id="item-3"></a>
-## [Ansible Galaxy Registry Breached via Zero-Day, Packages Potentially Compromised](https://lava.security/blog/ansible-galaxy-compromise) ⭐️ 8.0/10
+## [GitHub Repo Claims Proof of Langlands Reciprocity and Grand Riemann Hypothesis](https://github.com/constantterm/gln) ⭐️ 9.0/10
 
-Lava Security discovered that Ansible Galaxy, the official registry for Ansible collections and roles, was compromised through an exploited zero-day vulnerability on December 7, 2026, with the breach identified on December 26. Organizations that downloaded collections directly or via mirrors or caches since December 7 are urged to verify package integrity. This is a significant software supply-chain incident affecting a widely used DevOps automation registry, potentially exposing countless organizations to malicious updates delivered through trusted install flows. It highlights the growing risk to package registries and the need for integrity verification across dependency ecosystems. The attacker's uploads targeted Galaxy credentials and users' GitHub OAuth tokens, and StepSecurity verified 1,026 collection versions published during the compromise window. Users can check exposure with tools like Harden-Runner and verify installed collections using 'ansible-galaxy collection verify'.
+A GitHub repository named constantterm/gln has appeared, purporting to contain a proof of Langlands reciprocity for GL_n over number fields together with the Grand Riemann Hypothesis. The claim, posted around late December 2026, has drawn intense attention on Hacker News (273 points, 193 comments) and is widely suspected to be the work of mathematician Alpoge or his collaborators. If the proof holds up, it would settle a large cluster of major open problems in mathematics, including the modularity of elliptic curves over number fields, the Fontaine-Mazur conjecture, the generalized Ramanujan conjecture, and the weight-monodromy conjecture. The extraordinary scope of the claim, combined with the apparent use of formal verification, could also reshape how mathematical research is organized. Commenters note that the repository appears to contain an unredacted version of an earlier redacted release attributed to Alpoge, identifiable by a distinctive 100-column line break, and that an anonymous Lean proof of the Grand Riemann Hypothesis was reportedly released on 29 December 2026. Verification by the mathematical community is still pending, and the full extent of results such as Fontaine-Mazur remains unclear.
 
-hackernews · geerlingguy · Dec 28, 17:00 · [Discussion](https://news.ycombinator.com/item?id=51090466)
+hackernews · eab- · Dec 29, 11:58 · [Discussion](https://news.ycombinator.com/item?id=51102377)
 
-**Background**: Ansible Galaxy is the official distribution server for Ansible collections and roles, which bundle playbooks, modules, and plugins used to automate IT infrastructure. Package supply-chain attacks abuse trust in dependency ecosystems so malicious code arrives through ordinary install or update flows that developers already trust, without directly breaking downstream applications.
+**Background**: The Langlands program is a web of conjectures proposed by Robert Langlands connecting number theory, automorphic forms, and geometry; Langlands reciprocity for GL_n over number fields is one of its central statements. The Grand Riemann Hypothesis generalizes both the Riemann Hypothesis and the Generalized Riemann Hypothesis, conjecturing that all non-trivial zeros of automorphic L-functions lie on the critical line 1/2 + it. The Riemann Hypothesis, posed by Bernhard Riemann in 1859, is among the most famous open problems in mathematics because it implies strong bounds on the distribution of primes.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://lava.security/blog/ansible-galaxy-compromise">Lava Uncovers Breach of Ansible ’s Official Registry | LAVA</a></li>
-<li><a href="https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure">Ansible Galaxy Compromise: What We Verified Across 1,026 ...</a></li>
-<li><a href="https://docs.ansible.com/projects/ansible/latest/collections_guide/index.html">Using Ansible collections — Ansible Community Documentation</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Langlands_program">Langlands program - Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Grand_Riemann_hypothesis">Grand Riemann hypothesis</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Riemann_hypothesis">Riemann hypothesis - Wikipedia</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Commenters expressed concern that AI enables attacks in a new dimension that bypasses existing protections, and some are reconsidering self-hosting and minimizing exposed services behind VPNs. Others asked whether vanilla Ansible itself is secure, with one noting that package manager repositories are currently at highest risk.
+**Discussion**: Commenters are cautiously excited but emphasize that verification is pending; one user lists several ProofAtlas top-100 problems that would fall if the proof holds, while another argues the development has huge implications for research structure, since once a problem is formalized a solution may now be only days away. Others point to a prior blog post framing these as post-millennium problems and note the apparent Alpoge authorship.
 
-**Tags**: `#security`, `#supply-chain`, `#ansible`, `#open-source`, `#devops`
+**Tags**: `#mathematics`, `#number-theory`, `#langlands-program`, `#riemann-hypothesis`, `#research`
 
 ---
 
 <a id="item-4"></a>
-## [OpenSSH 10.7: Massive Security Fixes, Post-Quantum Shift, Compression Removed](https://www.openssh.org/releasenotes.html) ⭐️ 8.0/10
+## [ConfusedTCP: Linux remote kernel memory corruption on default config](https://www.openwall.com/lists/oss-security/2026/12/29/9) ⭐️ 8.0/10
 
-OpenSSH 10.7 has been released with an unprecedented number of bug fixes, including several with security impact, and represents the project's initial response to growing uncertainty about classical cryptography such as finite-field and 256-bit elliptic-curve cryptography. The release also removes transport-layer compression, a long-standing feature now considered a separation-of-concerns and cryptographic liability. The sheer volume of security fixes—more changes committed in 2.5 months than in all of 2025—underscores the heightened scrutiny on SSH as a critical infrastructure component, while the post-quantum work signals the beginning of a long migration away from classical algorithms. Removing transport-layer compression eliminates a class of cryptographic side-channel risks for every SSH deployment that relied on it. The release notes state that more changes were committed between openssh-10.6 and 10.7 than in the entirety of 2025, and that the OpenSSH team has received a large number of security bug reports, many of which are findings from AI models or made with AI assistance. The project's post-quantum direction builds on earlier work such as the ML-KEM/X25519 hybrid key exchange introduced in OpenSSH 9.9 and experimental ML-DSA-44+Ed25519 signatures in 10.4.
+Researcher Juan Agustin Niccolini disclosed ConfusedTCP (CVE-2026-157840) on the oss-security mailing list on December 29, 2026, a flaw in the Linux TCP/IP stack that lets a remote, unauthenticated attacker corrupt kernel memory on a default server supporting both IPv4 and IPv6. At disclosure time, no patches were available for the stable branches 6.12, 6.6, and 6.1. A remotely exploitable kernel memory corruption bug in the default configuration is a high-impact security issue, since it can affect a very broad range of Linux servers and distributions without requiring any special setup. The absence of stable-branch patches at disclosure time leaves many production systems exposed and forces administrators to rely on workarounds. The vulnerability stems from IPv4/IPv6 socket handling in the kernel, and the write-up notes that kernel 7.4 is not affected. A suggested mitigation is an iptables rule dropping ICMP destination-unreachable packets with a specific u32 match, though the command was mangled in the mailing list archive and had to be corrected by a commenter.
 
-hackernews · hellcow · Dec 28, 13:41 · [Discussion](https://news.ycombinator.com/item?id=51087429)
+hackernews · agusnicco · Dec 29, 20:17 · [Discussion](https://news.ycombinator.com/item?id=51109304)
 
-**Background**: OpenSSH is the most widely deployed implementation of the SSH protocol, used for secure remote login and file transfer across servers, cloud infrastructure, and embedded devices. Classical public-key cryptography—including finite-field Diffie-Hellman and elliptic-curve algorithms—is expected to be vulnerable to future quantum computers, prompting projects to adopt hybrid post-quantum key exchange (such as ML-KEM combined with X25519) as an interim safeguard. Transport-layer compression in SSH has long been criticized because compression ratios can leak information about plaintext, enabling attacks like CRIME-style side channels.
+**Background**: Linux's TCP/IP stack allows a single IPv6 socket to also accept IPv4 traffic through IPv4-mapped IPv6 addresses, a dual-stack design that is enabled by default on most servers. ConfusedTCP abuses this cross-family handling to confuse socket state and corrupt kernel memory. The Linux kernel community maintains stable branches that receive backported fixes, so the lack of patches for 6.12, 6.6, and 6.1 at disclosure time is unusual and concerning.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://www.openssh.org/txt/release-10.7">openssh .org/txt/release-10.7</a></li>
-<li><a href="https://www.cloudspress.com/openssh-9-9-adds-ml-kem-hybrid-post-quantum-key-exchange/">OpenSSH 9.9 ML - KEM Hybrid Post - Quantum SSH Explained</a></li>
-<li><a href="https://windowsforum.com/windows-news.4/openssh-10-4-security-fixes-experimental-post-quantum-signatures-july-6-2026.435634/">OpenSSH 10.4 Security Fixes + Experimental... | Windows Forum</a></li>
+<li><a href="https://explainx.ai/blog/confusedtcp-cve-2026-157840-linux-kernel-remote-memory-corruption-ipv6-llm-variant-analysis-december-2026">ConfusedTCP CVE-2026-157840: Linux Kernel Bug Fix and Block ...</a></li>
+<li><a href="https://www.kernel.org/">The Linux Kernel Archives</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Commenters welcomed the removal of transport-layer compression as a long-overdue fix for a separation-of-concerns violation with cryptographic implications. Others raised practical questions about ECDSA nonce reuse risks (and whether Linux's urandom initialization fixes mitigate them), pointed to Ubuntu's post-quantum PPA and an openssh-pq package, and asked whether a minimal, modern-only OpenSSH subset exists to reduce attack surface.
+**Discussion**: Commenters noted that OpenBSD removed the ability to use IPv4 from IPv6 sockets, a preemptive simplification that may have avoided this class of bug. Others questioned the disclosure timing relative to kernel patches, corrected the mangled iptables mitigation command, and criticized the lack of stable-branch patches as disruptive for sysadmins.
 
-**Tags**: `#openssh`, `#security`, `#post-quantum-cryptography`, `#cryptography`, `#release-notes`
+**Tags**: `#Linux kernel`, `#security vulnerability`, `#TCP/IP`, `#IPv6`, `#memory corruption`
 
 ---
 
 <a id="item-5"></a>
-## [Researchers Hack Starlink Terminal, SpaceX Patches Same Day](https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/) ⭐️ 8.0/10
+## [380kv.eu: Live Dashboard of European Electricity Flows](https://380kv.eu/) ⭐️ 7.0/10
 
-At the CCC 40C3 conference, researchers presented a full-chain exploit of the Starlink user terminal that requires only local network access, defeating SpaceX's existing protections. SpaceX patched the vulnerable TFTP daemon on the same calendar day, paid a $100,000 bounty, and flew two student researchers to Redmond to help harden the rest of the stack with PAC, MDWE, and seccomp. This case sets a rare benchmark for responsible disclosure and vendor responsiveness in embedded and IoT security, where vendors often take months to even acknowledge reports. It also shows that Starlink terminals, now deployed in the millions, are being scrutinized as attack surfaces that could affect critical communications. Unlike earlier Starlink attacks that required invasive physical access to the terminal, this exploit works solely from the local network, and the initial fix targeted a TFTP daemon. The subsequent hardening added PAC (pointer authentication), MDWE (memory-deny-write-execute), and seccomp sandboxing to the firmware stack.
+A new website, 380kv.eu, offers a live dashboard that visualizes European electricity generation mixes, cross-border power flows, and wholesale prices in real time. The project, which originated as a UK version and was later extended to the Netherlands and other countries, gained significant attention on Hacker News with over 500 points and 209 comments. The dashboard makes complex grid dynamics and cross-border electricity trade accessible to the public, fueling informed debate on energy policy, nuclear versus renewables, and market pricing. It highlights how interconnected European grids are and how national generation choices affect neighbors. The visualization shows country-level generation mixes (e.g., France at 65% nuclear, Germany at 65% wind, Italy at 70% gas, Norway at 68% hydro) alongside cross-border flows and prices, such as France exporting 2.25 GW to Switzerland at €30.53/MWh while Switzerland sends 2.51 GW to Italy at €65.73/MWh. A commenter noted that the UK version came first, the Dutch version was a clone, and the rest are extensions of the Dutch version.
 
-hackernews · ersinesen · Dec 28, 13:07 · [Discussion](https://news.ycombinator.com/item?id=51086990)
+hackernews · plurby · Dec 29, 16:56 · [Discussion](https://news.ycombinator.com/item?id=51106419)
 
-**Background**: A Starlink user terminal consists of a phased-array antenna and a router that connects users to low-Earth-orbit satellites and then to ground gateways. Prior security research, including a 2023 Quarkslab firmware analysis, had already reverse-engineered the terminal's firmware and protocols, but those efforts generally assumed physical access. The CCC (Chaos Computer Club) Congress is a major European hacker conference where such security research is typically presented.
+**Background**: European electricity grids are highly interconnected through cross-border interconnectors, allowing countries to trade power and balance supply and demand. Data on generation mixes, flows, and prices is typically sourced from ENTSO-E, the European network of transmission system operators, and from market operators. Live dashboards like this help the public understand how wholesale electricity prices and cross-border flows respond to factors such as fuel costs and renewable output.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/">A SpaceX Odyssey : Hacking the Starlink User Terminal - 40 C 3</a></li>
-<li><a href="https://news.ycombinator.com/item?id=51086990">A SpaceX Odyssey : Hacking the Starlink User Terminal | Hacker News</a></li>
-<li><a href="https://blog.quarkslab.com/starlink.html">Diving into Starlink's User Terminal Firmware - Quarkslab's blog</a></li>
+<li><a href="https://www.entsoe.eu/data/power-stats/">Power Statistics - ENTSO-E</a></li>
+<li><a href="https://ember-energy.org/data/europe-electricity-interconnection-data-tool/">Europe Electricity Interconnection Data Tool | Ember</a></li>
+<li><a href="https://en.stromfee.app/electricity-spot-market-prices-explained/">Electricity Spot Market Prices : How They Work | Stromfee</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Commenters praised SpaceX's unusually fast response, noting that most IoT and router vendors would not reply to an initial email for nine months, and highlighted the same-day TFTP daemon fix at around 34:30 in the video. One commenter questioned why the researchers reported to SpaceX rather than the Ukrainians, reflecting debate over disclosure priorities, while another noted the recording link was hard to find on the event page.
+**Discussion**: Commenters praised the visualizations and noted the stark differences in national generation mixes, with some arguing that France's nuclear fleet is a climate and biodiversity asset while others highlighted Switzerland's profitable role as an intermediary in power trade. A few users also discussed the writing style of the post title and the project's lineage from the UK to the Netherlands and beyond.
 
-**Tags**: `#security`, `#reverse-engineering`, `#embedded-systems`, `#starlink`, `#responsible-disclosure`
+**Tags**: `#energy`, `#data-visualization`, `#europe`, `#electricity-grid`, `#renewables`
 
 ---
 
 <a id="item-6"></a>
-## [Claymation: A Three.js Tool for Stop-Motion Animation](https://github.com/fournarin/claymation) ⭐️ 7.0/10
+## [40C3 Talk: Privacy Is a Means, Not a Goal](https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal) ⭐️ 7.0/10
 
-A developer released Claymation, an open-source Three.js-based web tool that lets users create stop-motion-style clay animations directly in the browser. The project gained traction on Hacker News with 585 points and 101 comments, sparking discussion about AI-generated code, creativity, and user experience. The project demonstrates how accessible web-based creative tools can lower the barrier to animation for casual users and children, while its reception highlights a growing debate about the perceived value and 'soul' of AI-assisted creative software. Claymation runs entirely in the browser using Three.js and WebGL, requiring no installation, and its drawing interface was singled out by commenters as particularly delightful. The project is open source on GitHub, though the discussion suggests it was largely produced with AI coding assistance, which shaped how some users judged its originality.
+At the 40C3 Chaos Communication Congress, a talk argued that privacy should be reframed as a means to broader ends—such as preventing malicious use—rather than an end in itself. The presentation prompted debate over privacy-enhancing technologies (PETs), human rights, and age verification. This reframing challenges how policymakers and technologists justify privacy protections, potentially shifting emphasis toward measurable security outcomes and away from privacy as an intrinsic right. It matters for anyone involved in PETs, data protection regulation, and online safety debates. The talk is philosophical rather than a technical breakthrough, and commenters noted ambiguity in equating PETs with privacy itself. The discussion also touched on the limits of PETs for online age verification, where truly anonymous verification is widely considered infeasible.
 
-hackernews · _doctor_love · Dec 28, 16:52 · [Discussion](https://news.ycombinator.com/item?id=51090336)
+hackernews · layer8 · Dec 29, 19:14 · [Discussion](https://news.ycombinator.com/item?id=51108394)
 
-**Background**: Three.js is a cross-browser JavaScript library and API for creating and displaying animated 3D computer graphics in a web browser using WebGL, letting developers leverage the GPU to render 3D objects on a canvas. Claymation is a form of stop-motion animation in which characters and sets are sculpted from malleable clay or plasticine, moved slightly, and photographed one frame at a time before playback creates the illusion of movement. AI code generators can now produce complete functions, APIs, or even full applications from prompts, making it increasingly common for small creative tools to be built with AI assistance.
+**Background**: Privacy-enhancing technologies (PETs) are tools that embody data protection principles by minimizing personal data use, maximizing data security, and empowering individuals. The Chaos Communication Congress is an annual hacker conference organized by the Chaos Computer Club, covering security, cryptography, privacy, and online freedom of speech. The 40C3 edition is the 2026 gathering of this community.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/Threejs.org">Three.js - Wikipedia</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Claymation">Claymation - Wikipedia</a></li>
-<li><a href="https://threejs.org/">Three.js – JavaScript 3D Library</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Privacy-enhancing_technologies">Privacy-enhancing technologies - Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Chaos_Communication_Congress">Chaos Communication Congress - Wikipedia</a></li>
+<li><a href="https://events.ccc.de/en/category/40c3/">40C3: Model Citizens (2026) - CCC Event Blog</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Commenters were divided: some praised the tool as fun and family-friendly, noting their kids enjoyed it and then played with real clay, while others felt that AI-generated code made the project feel soulless despite being clean and polished. Several users shared nostalgic stories of 1990s frame-by-frame video capture, and one highlighted the clay drawing interface as delightful regardless of how the code was written.
+**Discussion**: Commenters pushed back on the framing: one argued the talk conflates PETs with privacy and that privacy remains the goal, while another insisted every human right is an end in itself and treating it as a means opens a utilitarian rabbit hole. A third dismissed PETs as a scam for online age verification, saying anonymous age verification does not exist.
 
-**Tags**: `#Three.js`, `#creative-coding`, `#webgl`, `#AI-generated-code`, `#Hacker News`
+**Tags**: `#privacy`, `#PETs`, `#security`, `#human rights`, `#conference talk`
 
 ---
 
 <a id="item-7"></a>
-## [DeepSeek Engineer's Essay Sparks Debate on Open Models](https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer) ⭐️ 7.0/10
+## [CCC Talk: Training a 10M-Parameter LLM via Conversation](https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch) ⭐️ 7.0/10
 
-A personal essay by a DeepSeek engineer reflecting on the AI industry, open models, and the illusion of a golden age was published on fredgao.com and drew 273 points and 149 comments on Hacker News. The piece offers a rare, candid view from inside a Chinese frontier AI lab rather than announcing a technical breakthrough. The essay adds a distinctive voice from a Chinese lab to an industry conversation usually dominated by US companies, and its reception shows strong community appetite for candid reflections on open models and industry culture. It also highlights how translation choices can subtly shift the meaning of such commentary for an English-speaking audience. The essay is a personal reflection rather than a technical release, and commenters noted that the attached English translation is somewhat opinionated, with the original Chinese phrase 我很开心，有种人类黄金时代的错觉 explicitly framing the golden age as an illusion. DeepSeek itself releases models with open weights while not offering an open license to its training data, a distinction that matters for how its openness is characterized.
+At the 40th Chaos Communication Congress, Aurelie Herbelot's team presented a 38-minute talk on building a 10-million-parameter language model entirely from scratch using a conversational Flask app. They used this approach to train a chatbot named Botchen on 300,000 words, guiding its character to care about small animals and environmentalism as an art project aimed at democratizing LLM capabilities. This work demonstrates that training a functional small language model can be done through an accessible, conversational interface rather than large-scale infrastructure, lowering the barrier for individuals and artists to experiment with LLM development. It also highlights the linguistic limitations of tiny models, sparking discussion about what such models omit and how democratized training might reshape who can build language technology. The model has 10 million parameters and was trained on 300,000 words via a Flask app that lets users conduct a conversation to guide training. A slide noted that the model omits aspects not expressed in surface language, such as negation, quantification, genericity, possible worlds, intension, modality, and abduction, and the team framed the project as an art piece rather than a major technical breakthrough.
 
-hackernews · airhangerf15 · Dec 28, 19:51 · [Discussion](https://news.ycombinator.com/item?id=51093131)
+hackernews · freelaptops · Dec 29, 16:30 · [Discussion](https://news.ycombinator.com/item?id=51106023)
 
-**Background**: DeepSeek is a Chinese AI research company that develops and open-sources frontier large language models such as DeepSeek-R1 and DeepSeek-Coder, recruiting researchers largely from top Chinese universities. Since January 2025 it has offered external users an open license for model parameters while not licensing its training data, which places it in the “open-weight” rather than fully “open-source” category. Open-weight models let third parties download and run the trained parameters, and can even be fine-tuned or modified, but they come with no guarantee of an OSI-approved open-source license.
+**Background**: Aurelie Herbelot is a computational semanticist who completed her PhD at the University of Cambridge on the topic of 'small words' and has spent 18 years researching the simulation of language acquisition across European institutes. The Chaos Communication Congress is an annual hacker and technology conference where researchers and artists present unconventional technical work. Small language models with around 10 million parameters are often used in educational and hobbyist projects because they can be trained on free or consumer hardware, such as Google Colab's free T4 GPU, in a few hours.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/DeepSeek">DeepSeek - Wikipedia</a></li>
-<li><a href="https://www.deepseek.com/en/">DeepSeek | Into the Unknown</a></li>
-<li><a href="https://hsph.harvard.edu/advanced-learning-academy/news/open-source-vs-open-weight-models/">How do open-source and open-weight models differ?</a></li>
+<li><a href="https://events.ccc.de/congress/2026/hub/en/event/small-quirky-needy-building-language-models-from-s/">Small, quirky, needy: building language models from scratch</a></li>
+<li><a href="https://events.ccc.de/congress/2026/hub/profile/H8KBKYT/">40th Chaos Communication Congress - Profile Aurelie Herbelot</a></li>
+<li><a href="https://dev.to/devn913/building-llm-from-scratch-no-gpu-1mc1">Building and Training LLM from scratch (No GPU ... - DEV ...</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Commenters broadly welcomed the essay as a breath of fresh air compared with more aggressive statements from some US lab engineers, and one argued that open models running locally for ordinary workers would reduce reliance on large data centers that disrupt smaller communities. Several others focused on translation, noting that the English version softens the original's darker framing of the golden age as an illusion, while one commenter joked about suspecting bots on Hacker News.
+**Discussion**: Commenters summarized the talk and praised its novel, accessible approach, but several raised concerns: one wished the team had elaborated on the linguistic omissions slide (negation, quantification, modality, etc.), another asked whether 8GB of VRAM would suffice, and a third jokingly questioned the legality of training without permission from OpenAI or Anthropic. Overall sentiment was positive but skeptical about the project's technical depth and hardware feasibility.
 
-**Tags**: `#AI`, `#open-source`, `#DeepSeek`, `#industry-culture`, `#translation`
+**Tags**: `#LLM training`, `#small language models`, `#democratization`, `#NLP`, `#conversational AI`
 
 ---
 
 <a id="item-8"></a>
-## [Anthropic Accused of Stealing Research and Banning Accounts](https://twitter.com/centendwiz/status/2137249654743941211) ⭐️ 7.0/10
+## [First simultaneous collisions for MD5+SHA-1 and MD5+SHA-0](https://github.com/kpdyer/dualcoll) ⭐️ 7.0/10
 
-A viral Hacker News thread (1,812 points, 530 comments) amplified a Twitter claim that Anthropic is appropriating researchers' work and banning their accounts. The discussion quickly expanded into a broader debate over AI provider trust, data retention policies, and migration to open-weight model alternatives. The controversy highlights growing developer anxiety about lock-in and data governance at closed-model providers, and it is accelerating interest in open-weight models and alternative APIs that offer zero data retention. How Anthropic handles these accusations could affect researcher and enterprise trust in its platform. The core claim about stolen research is weakly supported and originates from a Twitter thread, with commenters noting that independent parallel discovery and selection bias could explain the apparent similarities. Separately, reports suggest Anthropic's Claude client checks user timezones and proxy domains, which has been linked to account bans without explicit user consent.
+Researchers have produced the first simultaneous collisions for the hash pairs MD5+SHA-1 and MD5+SHA-0 by extending existing SHA-1 collision pairs, including the 2017 SHAttered PDFs, with a carefully chosen identical suffix that also collides under MD5. This demonstrates that concatenating two broken hash functions does not necessarily provide the expected combined security, which is relevant for legacy protocols like TLS 1.0 that combined MD5 and SHA-1. The technique first obtains a SHA-1 collision (which can be off-the-shelf), collapsing the SHA-1 inner state for both inputs, then extends both with an identical suffix that preserves the SHA-1 collision while also causing an MD5 collision; this reduces complexity from roughly m*n to m+n.
 
-hackernews · helsinkiandrew · Dec 28, 12:36 · [Discussion](https://news.ycombinator.com/item?id=51086611)
+hackernews · kpdyer · Dec 29, 17:38 · [Discussion](https://news.ycombinator.com/item?id=51107070)
 
-**Background**: Anthropic is the AI company behind the Claude assistant, which is trained using a technique called Constitutional AI to be safe and accurate. Account bans at Anthropic can apply either to claude.ai subscription accounts or to API organizations, each with different appeal paths and export rules. Open-weight models such as Mistral, Llama, and Qwen can be run through APIs or locally, giving teams more transparency and the ability to switch providers or keep workloads in-house.
+**Background**: A hash collision occurs when two different inputs produce the same hash value, undermining the collision resistance of a cryptographic hash function. MD5 and SHA-1 are both considered broken, with practical collision attacks demonstrated (e.g., the 2017 SHAttered attack on SHA-1 and chosen-prefix attacks on MD5). Some legacy systems concatenated two hash functions (such as MD5 and SHA-1 in TLS 1.0) in the hope that an attacker would need to break both simultaneously.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://kongchang.com/en/articles/the-truth-behind-anthropic-s-account-bans-client-detection-logic-and-a-wave-of-ai-model-launches">The Truth Behind Anthropic 's Account Bans : Client... - KongchangAI</a></li>
-<li><a href="https://www.su8.codes/blog/anthropic-account-banned">Anthropic Account Banned : Causes and Recovery | SU8 Codes</a></li>
-<li><a href="https://sonto.tech/articles/open-weight-llm-apis-are-killing-proprietary-model-lock-in/">Open - weight LLM APIs are killing proprietary model lock-in | Sonto</a></li>
+<li><a href="https://github.com/kpdyer/dualcoll">GitHub - kpdyer/dualcoll: The First Collisions for MD5 + SHA-1 and...</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Collision_attack">Collision attack - Wikipedia</a></li>
+<li><a href="https://tlseminar.github.io/sha1-collisions/">SHA-1 Collisions · TLSeminar</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Commenters were divided: some urged developers to keep subscriptions but also test open-model providers like Mistral, OpenRouter, and Ollama Cloud to help them catch up, while others reported already migrating to cheaper zero-data-retention services such as Vercel and Ollama Cloud. Several pushed back on the theft claim as unsupported, citing parallel invention and selection bias, and one questioned whether bans were truly arbitrary, noting that vocal 'banned for no reason' users often had documented violations.
+**Discussion**: Commenters noted that the attack cleverly reduces complexity to m+n by first finding a SHA-1 collision and then extending with an identical suffix that also collides under MD5. Some questioned the relevance of SHA-0, while others wondered whether similar attacks could extend to SHA-256 or SHA-512, and one pointed out that TLS 1.0 historically combined MD5 and SHA-1.
 
-**Tags**: `#AI`, `#Anthropic`, `#data-privacy`, `#open-models`, `#community-discussion`
+**Tags**: `#cryptography`, `#hash-collisions`, `#MD5`, `#SHA-1`, `#security`
 
 ---
 
 <a id="item-9"></a>
-## [Hacker News Debates "DeClaude" Protest Site and AI Vendor Lock-In](https://de-claude.net/) ⭐️ 6.0/10
+## [Sand AI Releases Base MAGI-2 Weights: 482B MoE Video-Audio Model](https://huggingface.co/sand-ai/MAGI-2) ⭐️ 7.0/10
 
-A protest website called "Time to DeClaude" criticizing Anthropic was posted to Hacker News, where the thread reached 1150 points and 234 comments. The linked page itself was widely criticized as a low-quality, LLM-generated site, shifting the discussion toward over-reliance on a single AI provider, model switching, and cloud AI privacy risks. The thread reflects growing concern among developers about AI vendor lock-in and the practical cost of switching models, prompts, and tooling between providers. It also highlights rising awareness of data retention and privacy risks when prompts and proprietary ideas are sent to cloud AI services. Commenters noted the protest site itself appears to have been built with Claude, judging by its color palette and design, and criticized its excessive text, buttons, and poor information flow. Others pointed out that Anthropic and OpenAI models have been trading places as default coding assistants, so switching via a simple model command is often feasible.
+Sand AI has released the base weights for MAGI-2, a 482B-parameter Mixture-of-Experts model that generates 540p or 720p video with synchronized audio in 16 steps and accepts images, video, and audio as references. The model requires roughly eight GPUs of about 240GB each for standard BF16 inference, with quantized multi-GPU configurations available in vLLM. Releasing weights for a frontier-scale video-and-audio generation model is a notable milestone for open multimodal models, giving researchers and well-resourced teams a large MoE video generator to study and build on. However, the heavy hardware requirements and restrictive commercial licensing limit immediate practical adoption. Of the 482B total parameters, about 27B are active per token, and an API-side upscaler handles 1080p output. Commercial use requires a separate written license even for internal company testing, while API pricing is $0.08 per second of 1080p video ($0.05 batched); by comparison, LTX 2.5 Fast runs on a single 24GB GPU.
 
-hackernews · hdjY28 · Dec 28, 20:36 · [Discussion](https://news.ycombinator.com/item?id=51093837)
+telegram · ai_newz · Dec 29, 10:25
 
-**Background**: AI vendor lock-in occurs when switching models, clouds, or AI tools becomes too costly or disruptive to be a real option, and it hides in models, prompts, fine-tuning, embeddings, infrastructure, and observability. Cloud AI privacy concerns center on how long providers retain inputs and prompts and what their architectures permit, which is driving interest in local alternatives. Anthropic's Claude models are trained with Constitutional AI and are offered both directly and through cloud platforms such as Amazon Bedrock.
+**Background**: Mixture-of-Experts (MoE) models keep all weights in memory but activate only a subset of experts per token, so total parameters determine memory needs while active parameters determine compute per token. MAGI-2 is Sand AI's video generation model that natively produces audio alongside video and supports omni-reference inputs; vLLM is a widely used inference engine that supports tensor parallelism and quantization for multi-GPU serving.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://app-lab.ai/blog/ai-vendor-lock-in/">AI Vendor Lock - In : How to Architect for Provider Independence</a></li>
-<li><a href="https://stealthcloud.ai/ai-privacy/ai-data-retention-policies/">AI Data Retention Policies: What Every Provider Keeps and</a></li>
-<li><a href="https://aws.amazon.com/bedrock/anthropic/">Claude by Anthropic - Models in Amazon Bedrock – AWS</a></li>
+<li><a href="https://huggingface.co/sand-ai/MAGI-2">sand - ai / MAGI - 2 · Hugging Face</a></li>
+<li><a href="https://sand.ai/blog/magi-2/">MAGI - 2 : A 480B Frontier Video Generation Model</a></li>
+<li><a href="https://huggingface.co/blog/moe">Mixture of Experts Explained - Hugging Face</a></li>
 
 </ul>
 </details>
 
-**Discussion**: The overall sentiment agreed with the anti-lock-in message but mocked the site's LLM-generated design, with one commenter calling it "a great example of a website oneshotted by LLM's." Others argued that too many people had treated Anthropic as the only game in town, shared a story about a cloud LLM leaking a trading algorithm idea, and promoted alternatives such as local AI tools and Open Artifacts.
-
-**Tags**: `#AI`, `#Anthropic`, `#vendor-lock-in`, `#privacy`, `#Hacker News`
+**Tags**: `#video-generation`, `#moe`, `#open-weights`, `#multimodal`, `#model-release`
 
 ---
 
 <a id="item-10"></a>
-## [New Polymarket accounts tripled to 32.5% of YES buyers before Cuba strike](https://www.petervijeh.com/projects/cuba-strike) ⭐️ 6.0/10
+## [Ask HN: Best Short, Information-Dense Books](https://news.ycombinator.com/item?id=51109767) ⭐️ 6.0/10
 
-An analysis published on petervijeh.com found that newly created Polymarket accounts accounted for 32.5% of YES buyers in the market on a US strike on Cuba, roughly triple the typical share. The finding has prompted questions about whether the surge reflects insider trading or market manipulation ahead of a geopolitical event. The data highlights how prediction markets can be gamed or exploited by actors with non-public information, raising regulatory and compliance questions as Polymarket expands into regulated US markets. It also shows how on-chain account data can be used as a forensic tool to detect suspicious trading patterns around sensitive events. The analysis relies on Polymarket's public on-chain account and trade data, but new-account share alone is circumstantial evidence and does not prove insider trading, since new users may also be hedging or reacting to public signals. Polymarket operates globally through separate legal entities, with Polymarket US run by QCX LLC as a CFTC-regulated Designated Contract Market.
+A Hacker News Ask HN thread (144 points, 96 comments) gathered community recommendations for short, information-dense books that deliver a high "eurekas per second," a metric popularized by Andrej Karpathy to describe moments of understanding per unit of reading time. The original poster cited David Goodsell's The Machinery of Life, a roughly 150-page illustrated explanation of cellular machinery, as a model example. The thread offers a curated, community-validated reading list for programmers, scientists, and lifelong learners seeking high-leverage knowledge without committing to lengthy textbooks. It reflects a broader trend of valuing concise, insight-dense learning resources in an era of information overload. Recommendations span programming (Kernighan & Ritchie's The C Programming Language, whose language section is only about 160 pages), statistics (Darrell Huff's How to Lie with Statistics, 70 years old), philosophy (W. V. Quine's Pursuit of Truth, 102 pages), and biology (The Machinery of Life, about 140–150 pages). Commenters also pointed to Oxford's A Very Short Introductions series as a way to find short primers on almost any topic.
 
-hackernews · p-s-v · Dec 28, 22:35 · [Discussion](https://news.ycombinator.com/item?id=51095595)
+hackernews · ex-aws-dude · Dec 29, 20:50
 
-**Background**: Prediction markets such as Polymarket are open markets where participants trade outcome shares on future events, using financial incentives to aggregate information into prices. Polymarket is a cryptocurrency-based platform that lets users bet on outcomes including sports, economics, politics, and military conflicts, with trades settled on-chain. Insider trading rules were designed for securities markets and do not map neatly onto prediction markets, leaving platforms and regulators to work out how to detect and police abuse.
+**Background**: The Machinery of Life by David Goodsell is a short, heavily illustrated book that introduces proteins, nucleic acids, lipids, and other molecular machines inside cells. The phrase "eurekas per second" comes from AI researcher Andrej Karpathy, who uses it to describe the rate of moments of understanding when learning something new. Ask HN threads are a recurring Hacker News format where users ask the community for advice or recommendations.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/Prediction_market">Prediction market - Wikipedia</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Polymarket">Polymarket - Wikipedia</a></li>
-<li><a href="https://www.mofo.com/resources/insights/260303-prediction-markets-and-the-law-of-insider">Prediction Markets and the Law of Insider Trading: A ...</a></li>
+<li><a href="https://link.springer.com/book/10.1007/978-1-4757-2267-3">The Machinery of Life | Springer Nature Link</a></li>
+<li><a href="https://www.goodreads.com/book/show/6601267-the-machinery-of-life">The Machinery of Life by David S. Goodsell | Goodreads</a></li>
+<li><a href="https://www.dwarkesh.com/p/andrej-karpathy">Andrej Karpathy — AGI is still a decade away</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Commenters were divided: some argued the strike was widely anticipated because US military asset movements were visible to the OSINT community, while others questioned how such trading could be legal and called it blatant insider trading. Several noted that prediction markets also serve as a legitimate hedge against potential damage costs.
+**Discussion**: Commenters shared diverse picks, including a humorous nod to A Million Random Digits, Oxford's A Very Short Introductions series, Quine's Pursuit of Truth for its treatment of meaning and the indeterminacy of translation, K&R's The C Programming Language as a concise yet thorough classic, and How to Lie with Statistics as a primer for spotting misleading claims in media and advertising.
 
-**Tags**: `#prediction-markets`, `#polymarket`, `#insider-trading`, `#geopolitics`, `#osint`
+**Tags**: `#books`, `#learning`, `#programming`, `#recommendations`, `#hacker-news`
 
 ---
 
 <a id="item-11"></a>
-## [Crowdsourced 'Fraude' Site Catalogs Anthropic UI/UX Missteps](https://edison-land.github.io/fraude/?lang=en) ⭐️ 6.0/10
+## [Marlin-4B: 2.6GB Small Model Claims to Beat Larger LLMs at 115 Tokens/s](https://github.com/simeronAI/marlin) ⭐️ 6.0/10
 
-A crowdsourced website called 'Fraude – Anthropic Wall of Shame' has been launched to catalog UI/UX missteps by Anthropic, such as excessive badges, statuses, and labels in its products. The site gained traction on Hacker News, sparking a discussion with 390 points and 79 comments about AI product design and vendor accountability. The site highlights growing frustration with AI labs' product design choices and their perceived lack of responsiveness to user feedback, and it has prompted calls for similar accountability boards for other AI companies like OpenAI and xAI. It reflects a broader trend of users demanding transparency and accountability from AI vendors. The site is a community-built, opinion-driven artifact rather than a technical breakthrough, and its critique centers on interface clutter such as needless statuses, badges, and labels. The Hacker News thread included a suggestion inspired by Strunk & White to 'omit needless words, statuses, badges, indicators, and labels' when designing model-powered UIs.
+A GitHub project called Marlin-4B presents a 2.6 GB fine-tuned 4B-parameter model that claims to outperform Mistral 24B and Gemma 12B while running at 115 tokens per second. The model is built on Qwen3.5-4B and uses a silent-reasoning approach with a bounded internal budget of up to 512 slots. The release highlights the growing appeal of narrow, task-specific fine-tuning of small models for local inference, where low memory footprint and high speed matter more than broad general capability. It also fuels debate about how meaningful benchmark wins are when baselines are outdated and comparisons are selective. Marlin-4B is a 4B silent-reasoning model trained on Qwen/Qwen3.5-4B that returns short direct answers with zero extra parameters, and it can be run locally via Ollama, llama.cpp, or vLLM. However, community members note that the Mistral 24B baseline is roughly a year and a half old and officially deprecated, and that newer Gemma models score higher on benchmarks such as GPQA Diamond, MMLU-Pro, LiveCodeBench v6, and IFEval.
 
-hackernews · hdjY28 · Dec 28, 20:39 · [Discussion](https://news.ycombinator.com/item?id=51093899)
+hackernews · CostasSarantino · Dec 29, 15:45 · [Discussion](https://news.ycombinator.com/item?id=51105330)
 
-**Background**: Anthropic is the AI company behind the Claude assistant, which is offered via web and API products. 'Wall of shame' sites are a common crowdsourced format for publicly documenting perceived misbehavior or poor design. The discussion taps into broader debates about AI lab accountability and transparency, a topic Anthropic itself has publicly addressed in policy writing.
+**Background**: Small language models in the 4B-parameter range are increasingly popular for local inference because they fit in a few gigabytes of memory and generate tokens quickly on consumer hardware. Fine-tuning such models on narrow domains can let them match much larger general-purpose models on specific tasks, but benchmark comparisons are often contested because baselines age quickly and narrow task coverage can overstate real-world ability.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://claude.com/">Claude by Anthropic | The AI for problem solvers</a></li>
-<li><a href="https://www.anthropic.com/news/the-need-for-transparency-in-frontier-ai">A framework for AI development transparency \ Anthropic</a></li>
-<li><a href="https://www.rookiesai.com/c/ai-lab-accountability">What Is AI Lab Accountability ? Not A Group Project</a></li>
+<li><a href="https://huggingface.co/SimeronAI/Marlin-4B">SimeronAI/Marlin-4B · Hugging Face</a></li>
+<li><a href="https://www.freeanswers.io/marlin-4b/">Marlin-4B: Local Setup with Ollama, Prompts and Benchmarks</a></li>
+<li><a href="https://www.evidentlyai.com/llm-guide/llm-benchmarks">30 LLM evaluation benchmarks and how they work</a></li>
 
 </ul>
 </details>
 
-**Discussion**: Commenters were largely sympathetic to the critique: one suggested a Strunk & White-style rule to omit needless UI elements, another asked for similar wall-of-shame boards for OpenAI and Grok with open, configurable weighting, and a third argued Anthropic has faced growing criticism since 2024 for not responding to user issues. Some users also questioned what the site was actually about.
+**Discussion**: Commenters were split: some found the approach promising for local, long-term use on a single framework or SDK, and one user reported liking the concise replies from a Marlin-9B variant. Others pushed back, arguing that beating an outdated and deprecated Mistral 24B is not impressive and that newer Gemma models outperform Marlin-4B on several benchmarks.
 
-**Tags**: `#Anthropic`, `#AI product design`, `#UI/UX critique`, `#vendor accountability`, `#Hacker News discussion`
-
----
-
-<a id="item-12"></a>
-## [Public Domain Review Lists Works Entering Public Domain in 2027](https://publicdomainreview.org/features/entering-the-public-domain/2027/) ⭐️ 6.0/10
-
-The Public Domain Review has published its annual roundup of works whose copyrights expire on January 1, 2027, making them free to share and reuse. The list highlights notable entries such as the Futura typeface and the 1931 Japanese silent film The 26 Martyrs of Japan. Public Domain Day is a recurring moment that expands the pool of freely usable cultural material for creators, educators, and archivists. The annual list also fuels debate over copyright duration and cross-border rules, as seen in the Hacker News thread. The list covers works entering the public domain in the United States, where copyright terms differ from those in the UK and other jurisdictions. Commenters noted that a work may be free in one country but still protected in another, and that high-quality digitizations with English subtitles are often still needed for newly free films.
-
-hackernews · ChrisArchitect · Dec 28, 19:39 · [Discussion](https://news.ycombinator.com/item?id=51092981)
-
-**Background**: Each January 1, Public Domain Day marks the expiration of copyrights on a new batch of works, allowing anyone to share and reuse them without permission. Copyright terms vary by country, and the 'rule of the shorter term' can limit protection for foreign works in some jurisdictions. The Public Domain Review's annual list is a widely followed reference for these newly free works.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://en.wikipedia.org/wiki/Public_Domain_Day">Public Domain Day - Wikipedia</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Rule_of_the_shorter_term">Rule of the shorter term - Wikipedia</a></li>
-<li><a href="https://publicdomainreview.org/blog/2026/01/public-domain-day-2026/">Happy Public Domain Day 2026! — The Public Domain Review</a></li>
-
-</ul>
-</details>
-
-**Discussion**: Commenters criticized long copyright terms as excessive, with one proposing a system of exponentially increasing renewal fees after 20–30 years. Others asked about cross-border confusion, such as whether A. A. Milne's Winnie the Pooh is public domain in the UK but still protected in the US, and expressed hope for high-quality digitizations of films like The 26 Martyrs of Japan.
-
-**Tags**: `#public-domain`, `#copyright`, `#intellectual-property`, `#open-culture`, `#film-preservation`
-
----
-
-<a id="item-13"></a>
-## [Investigation: Regulators Blamed X2 Brain Injuries on Riders](https://lamaterial.com/p/x2-six-flags-investigation) ⭐️ 6.0/10
-
-An investigative report from La Material examines how regulators attributed brain injuries suffered on Six Flags' X2 roller coaster to rider head positioning rather than the ride's design or mechanical operation. The piece questions the adequacy of safety oversight and raises debate over whether mechanical causes, such as seat oscillation, were properly investigated. The case highlights a broader tension in amusement ride safety: whether regulators and operators are too quick to assign blame to rider behavior instead of scrutinizing ride design and maintenance. It could influence how fixed-site amusement rides are regulated and how injury reports are investigated across the industry. X2 is a prototype 4th Dimension coaster by Arrow Dynamics whose seats rotate 360 degrees forward or backward in a controlled manner, and it has carried more than 16 million riders; the article notes the ride has repeatedly tested within g-force limits, while the exact number of injury cases remains unclear.
-
-hackernews · Jimmc414 · Dec 28, 20:39 · [Discussion](https://news.ycombinator.com/item?id=51093891)
-
-**Background**: X2 originally opened in 2002 as X at Six Flags Magic Mountain and was renamed X2 after a $10 million transformation in 2007–2008 that added lighter trains, a new restraint system, and onboard audio. Fixed-site amusement rides in the United States lack national regulation and are overseen by a fragmented patchwork of state authorities, with standards largely developed by ASTM Committee F24. Research on roller coasters and brain trauma has generally found that head accelerations on high-G coasters fall well below established injury thresholds, though rotational forces remain a subject of study.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://en.wikipedia.org/wiki/X2_(roller_coaster)">X2 (roller coaster) - Wikipedia</a></li>
-<li><a href="https://coasterpedia.net/wiki/X2">X2 - Coasterpedia - The Amusement Ride Wiki</a></li>
-<li><a href="https://www.academia.edu/58879098/Fixed_Site_Amusement_Rides_Who_Regulates_Safety">(PDF) Fixed Site Amusement Rides : Who Regulates Safety ?</a></li>
-
-</ul>
-</details>
-
-**Discussion**: Commenters were largely skeptical of the rider-blaming explanation, arguing that a properly designed ride should not allow riders to position their heads dangerously. Several pointed to seat oscillation as a plausible mechanical cause, noting that Eejanaika, which uses the same seat rotation system, is reported to be smoother, while others questioned the lack of regulatory oversight.
-
-**Tags**: `#investigative-journalism`, `#safety`, `#regulation`, `#public-interest`, `#engineering-ethics`
-
----
-
-<a id="item-14"></a>
-## [PLOS Study Examines Mosquito Biting Preferences at Music Festival](https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0014875) ⭐️ 6.0/10
-
-A new study published in PLOS Neglected Tropical Diseases investigates mosquito biting preferences among attendees at a large music festival, examining which individuals are more likely to be bitten. Understanding individual susceptibility factors at mass gatherings could inform public health strategies for mosquito-borne disease prevention at large events, where dense crowds may increase transmission risk. The study was conducted at a large music festival, a setting that combines high human density with outdoor exposure, and it specifically examines biting preferences rather than overall mosquito abundance.
-
-hackernews · bookofjoe · Dec 28, 19:36 · [Discussion](https://news.ycombinator.com/item?id=51092939)
-
-**Background**: PLOS Neglected Tropical Diseases is a peer-reviewed open-access journal established in 2007 that covers neglected tropical diseases, including those transmitted by mosquitoes. Mosquito biting preferences are known to vary by individual due to factors such as blood type, sweat composition, body heat, and genetic differences, which explains why some people are bitten far more than others.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://en.wikipedia.org/wiki/PLOS_Neglected_Tropical_Diseases_(journal)">PLOS Neglected Tropical Diseases (journal)</a></li>
-<li><a href="https://www.smithsonianmag.com/science-nature/why-do-mosquitoes-bite-some-people-more-than-others-your-blood-type-sweat-contents-even-alcohol-consumption-may-make-you-more-attractive-pesky-insects-10255934/">Why Do Mosquitos Bite Some People More Than Others? Your Blood...</a></li>
-
-</ul>
-</details>
-
-**Discussion**: Commenters shared personal anecdotes about being 'mosquito magnets' versus being seemingly immune, with speculation about genetic factors, blood type (noting type O may be more attractive and type A less so), and even gene drives to eradicate human-biting mosquitoes.
-
-**Tags**: `#entomology`, `#public-health`, `#science`, `#hacker-news`, `#mosquitoes`
-
----
-
-<a id="item-15"></a>
-## [Developer Ports Classic cRPGs to Miyoo Flip Handheld](https://max.engineer/miyoo-flip-crpgs) ⭐️ 6.0/10
-
-A developer detailed a project that ports and adapts classic cRPGs such as Baldur's Gate to run on the budget Miyoo Flip handheld, with redesigned gamepad controls and a more readable UI. The work specifically addresses the small screen and mouse-based input of these older games. It shows how hobbyist engineering can make desktop-era cRPGs playable on inexpensive retro handhelds, expanding access to classic games for a niche audience. The project also highlights practical UX solutions for mapping mouse-driven interfaces to gamepads. The Miyoo Flip is a clamshell handheld powered by a RockChip RK3566 chipset with a 3.5-inch IPS display and 1GB RAM, so the port had to contend with a very small screen and limited hardware. The developer focused on making text readable and mapping mouse controls to the D-pad and buttons, though party-based combat may be slower with a gamepad.
-
-hackernews · hakunin · Dec 28, 19:48 · [Discussion](https://news.ycombinator.com/item?id=51093092)
-
-**Background**: cRPGs (computer role-playing games) like Baldur's Gate were designed for desktop monitors and mouse-and-keyboard input, with dense text and complex interfaces. The Miyoo Flip is a clamshell retro gaming handheld built around the RockChip RK3566 chipset, a 3.5-inch IPS screen, and 1GB of RAM, aimed at emulating older consoles and porting lightweight games.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://handhelds.oldmanhub.com/en/handheld/miyoo-355-flip">Miyoo Flip : A Clamshell Retro Handheld with RK3566 Power</a></li>
-<li><a href="https://lomiyoo.com/">Miyoo Official Site | Retro Handheld Game Console</a></li>
-
-</ul>
-</details>
-
-**Discussion**: Commenters were positive and praised the developer for tackling the two main hurdles: tiny UI text and mouse controls that do not translate well to gamepads. Some raised concerns about readability on a 3.5-inch screen and slower party combat, while others suggested additional games to port and debated whether Heroes of Might and Magic III or IV is superior.
-
-**Tags**: `#retro-gaming`, `#handheld`, `#cRPG`, `#UI-design`, `#gamepad-controls`
-
----
-
-<a id="item-16"></a>
-## [QBasically: Browser-Based QBASIC IDE Emulator Sparks Nostalgia](https://www.qbasically.com/) ⭐️ 6.0/10
-
-QBasically is a web-based environment that emulates the classic DOS QBASIC IDE, allowing users to write and run BASIC programs directly in a browser. The project was shared on Hacker News, where it received 88 comments and a score of 6.0/10. The project taps into nostalgia for early programming education and offers a zero-setup way to introduce beginners to BASIC, a language that many developers credit with building their initial confidence. It also adds to the growing trend of running vintage software in the browser via JavaScript and WebAssembly. The emulator recreates the blue-screen DOS IDE experience, but users have reported bugs such as a TypeError when opening the SNAKE.BAS example and incomplete support for PRINT USING and AS clauses. Another developer noted that many similarly “vibe-coded” emulators share these fidelity issues.
-
-hackernews · mysterydip · Dec 28, 15:40 · [Discussion](https://news.ycombinator.com/item?id=51089265)
-
-**Background**: QBasic was an IDE and interpreter for the BASIC language that Microsoft shipped with MS-DOS 5.0 and later versions, serving as a replacement for GW-BASIC and a simplified version of QuickBASIC. It became many people's first exposure to programming in the 1990s. Browser-based DOS emulators like js-dos, built on WebAssembly and JavaScript, now make it possible to run such legacy environments without native hardware or software.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://en.wikipedia.org/wiki/QBasic">QBasic - Wikipedia</a></li>
-<li><a href="https://en.wikipedia.org/wiki/QuickBASIC">QuickBASIC - Wikipedia</a></li>
-<li><a href="https://js-dos.com/overview.html">js-dos | js-dos - js-dos Help</a></li>
-
-</ul>
-</details>
-
-**Discussion**: Commenters shared nostalgic memories of learning to program with QBasic and debated whether BASIC is a good first language, with one arguing it builds beginner confidence unlike C or C++. Others reported bugs in the emulator, such as a crash when opening SNAKE.BAS, and one developer described their own more feature-rich virtual QBASIC environment with virtual hardware like a Hayes SmartModem.
-
-**Tags**: `#qbasic`, `#emulator`, `#retro-computing`, `#programming-education`, `#web-development`
+**Tags**: `#LLM`, `#small-models`, `#fine-tuning`, `#benchmarks`, `#local-inference`
 
 ---
 
